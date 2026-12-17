@@ -122,6 +122,7 @@ export default async function Annonces({ searchParams }) {
               photo={a.photoUrl}
               avatar={a.auteurProfil && { prenom: a.auteurProfil.prenom, photoUrl: a.auteurProfil.photoUrl }}
               auteur={moi ? "Toi" : signature(a.auteurProfil)}
+              superBadge={Boolean(a.auteurProfil?.super)}
               date={dateRelative(a.cree_le)}
               href={`/annonces/${a.id}`}
               favori={favori}
