@@ -11,6 +11,7 @@ const ICONES_ECHANGE = { traiter: "!", acceptee: "✓", attente: "…", close: "
 // avatar : { prenom, photoUrl } de l'auteur. etat : { texte, variante } à la place de la date (mes annonces).
 // echange : { cle, texte, variante } où j'en suis avec l'annonce (demande envoyée, acceptée…), en bandeau sur la carte.
 // prise : une demande a été acceptée sur l'annonce (visible par tous, sans dire qui) : badge « Prise ».
+// superBadge : l'auteur a le statut Super Coup de Pouce.
 // favori + actionFavori : le cœur (formulaire relié à une action serveur). eteinte : annonce plus disponible.
 export default function CarteAnnonce({
   type,
@@ -25,6 +26,7 @@ export default function CarteAnnonce({
   prise = false,
   photo,
   avatar,
+  superBadge = false,
   favori,
   actionFavori,
   eteinte = false,
@@ -77,6 +79,11 @@ export default function CarteAnnonce({
         <span className="carte__auteur">
           {avatar && <Initiale prenom={avatar.prenom} photo={avatar.photoUrl} petite />}
           {auteur}
+          {superBadge && (
+            <span className="carte__super" title="Super Coup de Pouce">
+              🏅 Super
+            </span>
+          )}
         </span>
         {actionFavori ? (
           <form action={actionFavori} className="carte__favori">
